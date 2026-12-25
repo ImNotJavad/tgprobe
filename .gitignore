@@ -1,0 +1,33 @@
+# Secrets, Telegram sessions, and operator-local state MUST NEVER be committed.
+.env
+.env.*
+!.env.example
+sessions/
+*.session
+*.session-journal
+
+# Generated audit dossiers and reports (may contain private chat data).
+reports/
+
+# Virtual environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

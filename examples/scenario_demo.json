@@ -1,0 +1,47 @@
+{
+  "name": "telegram-bot-e2e-smoke",
+  "bot": "@YourBotUsername",
+  "stop_on_fail": false,
+  "steps": [
+    {
+      "id": "recon_profile",
+      "action": "recon",
+      "assert": {
+        "is_bot": true,
+        "has_command": "/start"
+      }
+    },
+    {
+      "id": "start_menu",
+      "action": "send",
+      "text": "/start",
+      "timeout": 10,
+      "assert": {
+        "replied": true,
+        "no_traceback": true,
+        "latency_under_ms": 2500
+      }
+    },
+    {
+      "id": "first_inline_button",
+      "action": "click",
+      "from_step": "start_menu",
+      "index": 0,
+      "assert": {
+        "effect": ["edited", "replied", "callback_toast", "callback_alert"],
+        "no_callback_timeout": true,
+        "no_traceback": true,
+        "latency_under_ms": 3000
+      }
+    },
+    {
+      "id": "invalid_command_resilience",
+      "action": "send",
+      "text": "/tgprobe_invalid_cmd_test",
+      "timeout": 4,
+      "assert": {
+        "no_traceback": true
+      }
+    }
+  ]
+}
